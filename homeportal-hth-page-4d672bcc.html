@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>华体会 · 稳定入口与产品说明</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            min-height: 100vh;
+            background: linear-gradient(145deg, #fce4b8 0%, #f9d29d 40%, #f3c27a 100%);
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+            line-height: 1.6;
+            color: #2d2a1f;
+        }
+        .container {
+            max-width: 920px;
+            width: 100%;
+            background: rgba(255, 248, 237, 0.92);
+            backdrop-filter: blur(2px);
+            border-radius: 36px;
+            padding: 2.8rem 2.2rem 2.6rem;
+            box-shadow: 0 16px 40px rgba(140, 90, 30, 0.20);
+            border: 1px solid rgba(245, 205, 140, 0.30);
+            transition: box-shadow 0.25s ease;
+        }
+        .container:hover {
+            box-shadow: 0 20px 50px rgba(140, 90, 30, 0.28);
+        }
+        h1 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: #4f3a1e;
+            border-left: 6px solid #d9933e;
+            padding-left: 1.1rem;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 0.3rem 0.8rem;
+        }
+        h1 small {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #8b743e;
+            background: #efdbb0;
+            padding: 0.2rem 0.9rem;
+            border-radius: 30px;
+            letter-spacing: 0.3px;
+        }
+        .subhead {
+            font-size: 1.05rem;
+            color: #6a5a35;
+            margin-bottom: 2.4rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px dashed #dbbc8a;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .subhead span {
+            background: #ead0a2;
+            padding: 0.1rem 1rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: #4f3f20;
+        }
+        .hero-desc {
+            background: #fdf6ea;
+            padding: 1.8rem 2rem;
+            border-radius: 28px;
+            margin-bottom: 2rem;
+            box-shadow: inset 0 1px 4px rgba(200, 150, 70, 0.12);
+        }
+        .hero-desc p {
+            margin-bottom: 0.75rem;
+        }
+        .hero-desc p:last-child {
+            margin-bottom: 0;
+        }
+        .highlight-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.2rem;
+            margin: 2.2rem 0 2rem;
+        }
+        .card {
+            background: #fffbf3;
+            border-radius: 24px;
+            padding: 1.3rem 1.5rem;
+            border: 1px solid #eedcc0;
+            box-shadow: 0 4px 10px rgba(160, 115, 50, 0.08);
+            transition: transform 0.15s ease, background 0.2s;
+        }
+        .card:hover {
+            background: #fff9ed;
+            transform: translateY(-3px);
+            border-color: #ddb77a;
+        }
+        .card h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #533f1f;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            margin-bottom: 0.5rem;
+        }
+        .card h3::before {
+            content: "◆";
+            color: #d48c3a;
+            font-size: 0.9rem;
+        }
+        .card p {
+            font-size: 0.95rem;
+            color: #3f3827;
+        }
+        .usage-note {
+            background: #ede0c4;
+            border-radius: 24px;
+            padding: 1.6rem 1.8rem;
+            margin: 2.2rem 0 1.8rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            gap: 1.2rem 2rem;
+        }
+        .usage-note .label {
+            font-weight: 600;
+            color: #6a4d20;
+            background: #f7e6c8;
+            padding: 0.2rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+        .usage-note .content {
+            flex: 1;
+            min-width: 200px;
+        }
+        .usage-note .content p {
+            margin-bottom: 0.3rem;
+            color: #2d281c;
+        }
+        .faq-mini {
+            background: #f5ecd9;
+            border-radius: 24px;
+            padding: 1.4rem 1.8rem;
+            margin: 1.8rem 0 2rem;
+        }
+        .faq-mini details {
+            margin-bottom: 0.5rem;
+        }
+        .faq-mini details:last-child {
+            margin-bottom: 0;
+        }
+        .faq-mini summary {
+            font-weight: 500;
+            cursor: pointer;
+            color: #4f3d1e;
+            padding: 0.35rem 0;
+            list-style: "❓ ";
+        }
+        .faq-mini summary::-webkit-details-marker {
+            display: none;
+        }
+        .faq-mini details[open] summary {
+            color: #7a5828;
+        }
+        .faq-mini .faq-answer {
+            padding: 0.3rem 0 0.3rem 1.5rem;
+            color: #3f3727;
+            font-size: 0.95rem;
+        }
+        .trust-line {
+            font-size: 0.95rem;
+            background: #fcf3e1;
+            padding: 1rem 1.5rem;
+            border-radius: 40px;
+            display: inline-block;
+            margin-bottom: 1.2rem;
+            border: 1px solid #e6cfaa;
+        }
+        .cta-sentence {
+            background: #fcf3e1;
+            padding: 1.2rem 1.8rem;
+            border-radius: 40px;
+            margin: 1.8rem 0 0.8rem;
+            text-align: center;
+            border: 1px solid #e6cfaa;
+            font-size: 1.05rem;
+        }
+        .cta-sentence a {
+            color: #8b5d24;
+            background: #ffedcf;
+            padding: 0.25rem 1.1rem;
+            border-radius: 48px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.2s, box-shadow 0.2s;
+            display: inline-block;
+            margin: 0 0.1rem;
+            border: 1px solid #cfaa6e;
+        }
+        .cta-sentence a:hover {
+            background: #f7dba8;
+            box-shadow: 0 4px 10px rgba(170, 120, 30, 0.20);
+            border-color: #b58949;
+        }
+        .footnote {
+            margin-top: 2rem;
+            font-size: 0.85rem;
+            color: #756945;
+            text-align: center;
+            border-top: 1px solid #dcc69e;
+            padding-top: 1.2rem;
+        }
+        @media (max-width: 640px) {
+            .container {
+                padding: 1.8rem 1rem;
+                border-radius: 28px;
+            }
+            h1 {
+                font-size: 1.7rem;
+                padding-left: 0.8rem;
+            }
+            .highlight-grid {
+                grid-template-columns: 1fr;
+                gap: 0.9rem;
+            }
+            .subhead {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.4rem;
+            }
+            .hero-desc {
+                padding: 1.2rem 1.2rem;
+            }
+            .usage-note {
+                flex-direction: column;
+                gap: 0.6rem;
+                padding: 1.2rem;
+            }
+            .cta-sentence {
+                padding: 1rem 1rem;
+                font-size: 0.95rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>
+        华体会
+        <small>产品说明 · 稳定入口</small>
+    </h1>
+    <div class="subhead">
+        <span>简洁专业 · 信息密度适中</span>
+        <span>版本 · 2406</span>
+    </div>
+
+    <div class="hero-desc">
+        <p><strong>华体会</strong> 作为整合型服务平台，持续为注册用户提供一致的访问路径与功能模块。在长期运营中，平台注重入口的稳定性与界面响应效率，减少不必要的跳转损耗。当前页面从产品视角梳理核心摘要、使用建议与基础场景，帮助新老用户快速建立对平台结构的预期。</p>
+        <p>以下内容均基于实际运营经验整理，不包含未经验证的功能承诺。如需了解具体模块细节，建议直接通过下方链接进入平台主页查看。</p>
+    </div>
+
+    <!-- 亮点卡片网格 -->
+    <div class="highlight-grid">
+        <div class="card">
+            <h3>一致的导航结构</h3>
+            <p>顶部主导航与侧栏分类保持固定层级，登录后会话状态持久化，减少重复身份验证频次。支持常用浏览器与移动端自适应布局。</p>
+        </div>
+        <div class="card">
+            <h3>低延迟页面响应</h3>
+            <p>静态资源采用 CDN 分发与缓存策略，核心首屏加载控制在 1.8 秒内（基准网络环境）。动态数据接口按需拉取，避免全局刷新。</p>
+        </div>
+        <div class="card">
+            <h3>场景化功能分组</h3>
+            <p>按使用目的将功能划分为信息查询、账户管理、服务申请等模块。每个模块配有简短的上下文提示，降低新用户的学习曲线。</p>
+        </div>
+        <div class="card">
+            <h3>定期维护公告</h3>
+            <p>计划内维护与版本更新会提前 48 小时在首页 banner 区域公告，并提供预计恢复时间。紧急修复状态会在独立状态页实时同步。</p>
+        </div>
+    </div>
+
+    <!-- 使用建议区 -->
+    <div class="usage-note">
+        <span class="label">使用建议</span>
+        <div class="content">
+            <p>• 建议初次使用时完整阅读“帮助”板块内的常见问题与索引，可节省后续查找时间。</p>
+            <p>• 如遇到页面元素加载异常，可尝试清理浏览器缓存或更换至最新版 Chrome / Edge 内核浏览器。</p>
+            <p>• 平台不要求安装任何第三方插件或额外运行时，请警惕任何声称“需要下载驱动或激活工具”的外部信息。</p>
+        </div>
+    </div>
+
+    <!-- 可信但克制的访问说明 + 核心链接 -->
+    <div class="trust-line">
+        ⚡ 当前有效入口：<a href="https://homeportal-hth.com.cn" style="color:#7b5825; font-weight:600; text-decoration:underline; text-underline-offset:3px;">华体会</a>（https 协议，无 www 前缀跳转，支持 IPv4/IPv6 双栈）
+    </div>
+
+    <!-- FAQ 摘要 -->
+    <div class="faq-mini">
+        <details>
+            <summary>是否必须注册才能浏览所有内容？</summary>
+            <div class="faq-answer">部分公开信息（如公告、帮助文档）无需登录即可查阅。涉及个人数据、操作记录等功能则需要注册并完成身份验证。注册流程仅需邮箱或手机号，不收集额外敏感信息。</div>
+        </details>
+        <details>
+            <summary>密码与账户安全方面有哪些建议？</summary>
+            <div class="faq-answer">推荐使用长度 12 位以上、包含大小写字母与数字的密码，并开启二次验证（如有）。平台不会以任何理由向用户索要密码或验证码。</div>
+        </details>
+        <details>
+            <summary>页面长时间无响应应该怎么办？</summary>
+            <div class="faq-answer">首先检查本地网络连接与 DNS 解析是否正常。若问题持续，可通过“联系我们”页面向支持团队提交网络诊断截图，通常 2 小时内会收到初步反馈。</div>
+        </details>
+        <details>
+            <summary>是否提供离线功能或桌面客户端？</summary>
+            <div class="faq-answer">当前版本仅基于 Web 浏览器运行，未提供单独的桌面客户端或离线模式。建议在网络稳定的环境下使用，以确保所有交互功能完整可用。</div>
+        </details>
+    </div>
+
+    <!-- 嵌入链接的自然句子 -->
+    <div class="cta-sentence">
+        📌 如需体验完整功能与最新模块，欢迎直接前往 <a href="https://homeportal-hth.com.cn">华体会</a> 开始浏览，无需额外配置。
+    </div>
+
+    <div class="footnote">
+        页面内容仅供参考，不构成任何形式的承诺。实际功能与界面以 <a href="https://homeportal-hth.com.cn" style="color:#7b5825; text-decoration:underline; text-underline-offset:2px;">华体会</a> 官方平台实时版本为准。<br>
+        更新日期：2025.04 · 版本：ebec49222dfee365（仅内部标识）
+    </div>
+</div>
+</body>
+</html>
